@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#000000">
+	<meta name="description" content="Flowery Soundboard — voice clips from the Deltarune Chapter 5 character Flowery.">
+	<title>FLOWERY SOUNDBOARD</title>
+	<style>
+		/* ============================================================
+     Flowery Soundboard
+     Palette mirrored exactly from img/flowery_overworld.png
+     ============================================================ */
+		@font-face {
+			font-family: 'Big Shot';
+			src: url('fonts/big-shot.ttf') format('truetype');
+			font-display: swap;
+		}
+
+		:root {
+			--bg: #000000;
+			/* sprite outline / Deltarune void   */
+			--ink: #FFFFFF;
+			/* shirt white — text & bright frames */
+			--leaf: #6FA626;
+			/* the green suit — primary accent    */
+			--leaf-deep: #3f6f12;
+			/* darker leaf — depth & glow         */
+			--gold: #FEE502;
+			/* hair gold — headline + "now playing"*/
+			--gold-soft: #FFF06F;
+			/* hair highlight — soft washes        */
+			--carrot: #DF7332;
+			/* the carrot — single spark accent    */
+			--soil: #715844;
+			/* trouser brown — pressed shadow      */
+			--olive: #736A3C;
+			/* muted khaki — chrome, dividers, meta */
+
+			--mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", "Roboto Mono", "Courier New", monospace;
+			--pad: clamp(14px, 3.5vw, 30px);
+		}
+
+		* {
+			box-sizing: border-box
+		}
+
+		html {
+			-webkit-text-size-adjust: 100%
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			background: var(--bg);
+			background-image: radial-gradient(120% 70% at 50% -8%, rgba(111, 166, 38, .13), transparent 62%);
+			color: var(--ink);
+			font-family: var(--mono);
+			-webkit-font-smoothing: antialiased;
+			padding: var(--pad);
+			padding-bottom: 48px;
+		}
+
+		.wrap {
+			max-width: 1100px;
+			margin: 0 auto
+		}
+
+		::selection {
+			background: var(--gold);
+			color: #000
+		}
+
+		/* ---------- HERO ------------------------------------------- */
+		.hero {
+			display: flex;
+			align-items: center;
+			gap: clamp(14px, 3vw, 30px);
+			flex-wrap: wrap;
+		}
+
+		.hero__sprite {
+			width: clamp(88px, 16vw, 128px);
+			height: auto;
+			image-rendering: pixelated;
+			image-rendering: -moz-crisp-edges;
+			image-rendering: crisp-edges;
+			flex: none;
+			filter: drop-shadow(0 0 18px rgba(111, 166, 38, .35));
+		}
+
+		.hero__txt {
+			min-width: 0
+		}
+
+		.hero__kicker {
+			font: 600 .72rem/1 var(--mono);
+			letter-spacing: .34em;
+			text-transform: uppercase;
+			color: var(--leaf);
+			margin: 0 0 .5em 2px;
+		}
+
+		h1 {
+			margin: 0;
+			font-family: 'Big Shot', var(--mono);
+			font-weight: 400;
+			color: var(--gold);
+			line-height: .92;
+			letter-spacing: .01em;
+			font-size: clamp(2.6rem, 9vw, 5.4rem);
+			text-shadow: 2px 2px 0 var(--leaf-deep), 4px 4px 0 #16280a, 5px 5px 0 #000;
+		}
+
+		h1 .two {
+			display: block;
+			color: var(--gold-soft);
+			font-size: .52em;
+			letter-spacing: .06em;
+			text-shadow: 2px 2px 0 var(--leaf-deep), 3px 3px 0 #000
+		}
+
+		.hero__sub {
+			margin: .85em 0 0;
+			color: var(--olive);
+			font-size: .8rem;
+			letter-spacing: .04em
+		}
+
+		.hero__sub b {
+			color: var(--gold-soft);
+			font-weight: 600
+		}
+
+		.rule {
+			height: 5px;
+			margin: var(--pad) 0;
+			background: repeating-linear-gradient(90deg, var(--leaf) 0 14px, transparent 14px 24px);
+			opacity: .85;
+		}
+
+		/* ---------- DIALOGUE BOX (the signature) ------------------- */
+		.stage {
+			display: flex;
+			gap: 0;
+			border: 4px solid var(--ink);
+			background: #000;
+			box-shadow: 0 0 0 4px #000, 0 8px 0 0 rgba(0, 0, 0, .6), 0 0 34px rgba(111, 166, 38, .12);
+		}
+
+		.stage__portrait {
+			flex: none;
+			width: clamp(78px, 17vw, 112px);
+			border-right: 4px solid var(--olive);
+			display: flex;
+			align-items: flex-end;
+			justify-content: center;
+			padding: 20px;
+			background: #000;
+			overflow: hidden;
+		}
+
+		.stage__portrait img {
+			width: 100%;
+			height: auto;
+			image-rendering: pixelated;
+			image-rendering: -moz-crisp-edges;
+			image-rendering: crisp-edges;
+			transform-origin: bottom center;
+		}
+
+		.stage.talking .stage__portrait img {
+			animation: bob .42s steps(2, end) infinite
+		}
+
+		@keyframes bob {
+
+			0%,
+			100% {
+				transform: translateY(0)
+			}
+
+			50% {
+				transform: translateY(-4px)
+			}
+		}
+
+		.stage__body {
+			flex: 1 1 auto;
+			min-width: 0;
+			padding: clamp(14px, 2.6vw, 22px) clamp(16px, 3vw, 26px);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+
+		.stage__name {
+			font: 600 .68rem/1 var(--mono);
+			letter-spacing: .3em;
+			text-transform: uppercase;
+			color: var(--gold);
+			margin-bottom: .7em;
+		}
+
+		.stage__line {
+			font-family: 'Big Shot', var(--mono);
+			font-weight: 400;
+			font-size: clamp(1.15rem, 3.4vw, 1.7rem);
+			line-height: 1.32;
+			color: var(--ink);
+			margin: 0;
+			min-height: 2.7em;
+			word-break: break-word;
+		}
+
+		.stage__line .star {
+			color: var(--gold);
+			margin-right: .4em
+		}
+
+		.caret {
+			display: inline-block;
+			width: .5em;
+			height: 1.05em;
+			margin-left: .06em;
+			background: var(--gold-soft);
+			vertical-align: -.14em;
+			animation: blink 1s steps(1, end) infinite;
+		}
+
+		@keyframes blink {
+			50% {
+				opacity: 0
+			}
+		}
+
+		.stage__stop {
+			align-self: flex-start;
+			margin-top: 1em;
+			font: 600 .66rem/1 var(--mono);
+			letter-spacing: .18em;
+			text-transform: uppercase;
+			color: var(--olive);
+			background: none;
+			border: 0;
+			padding: 6px 2px;
+			cursor: pointer;
+			visibility: hidden;
+		}
+
+		.stage__stop::before {
+			content: "\25A0  "
+		}
+
+		.stage.talking .stage__stop {
+			visibility: visible
+		}
+
+		.stage__stop:hover,
+		.stage__stop:focus-visible {
+			color: var(--carrot)
+		}
+
+		/* ---------- CONTROLS --------------------------------------- */
+		.controls {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			align-items: stretch;
+			margin: var(--pad) 0 calc(var(--pad) - 4px);
+		}
+
+		.search {
+			flex: 1 1 240px;
+			position: relative;
+			display: flex
+		}
+
+		.search input {
+			width: 100%;
+			font: 400 .95rem/1 var(--mono);
+			color: var(--ink);
+			background: #000;
+			border: 3px solid var(--olive);
+			border-radius: 0;
+			padding: 13px 14px 13px 34px;
+			outline: none;
+		}
+
+		.search input::placeholder {
+			color: #5c5630
+		}
+
+		.search input:focus {
+			border-color: var(--gold)
+		}
+
+		.search::before {
+			content: "/";
+			position: absolute;
+			left: 13px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: var(--olive);
+			font: 600 1rem/1 var(--mono);
+			pointer-events: none;
+		}
+
+		.search input:focus+.search__hint,
+		.search input:not(:placeholder-shown)+.search__hint {
+			opacity: 0
+		}
+
+		.btn {
+			font-family: 'Big Shot', var(--mono);
+			font-weight: 400;
+			letter-spacing: .04em;
+			background: #000;
+			color: var(--ink);
+			border: 3px solid var(--leaf);
+			border-radius: 0;
+			padding: 0 20px;
+			min-height: 48px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: .5em;
+			transition: transform .06s, background .12s, color .12s, box-shadow .12s;
+		}
+
+		.btn--random {
+			border-color: var(--carrot);
+			color: var(--gold-soft)
+		}
+
+		.btn--random:hover,
+		.btn--random:focus-visible {
+			background: var(--carrot);
+			color: #000;
+			box-shadow: 0 0 18px rgba(223, 115, 50, .5)
+		}
+
+		.btn:active {
+			transform: translateY(2px)
+		}
+
+		.btn small {
+			font-family: var(--mono);
+			font-size: .6rem;
+			letter-spacing: .14em;
+			opacity: .7;
+			text-transform: uppercase
+		}
+
+		/* ---------- GRID ------------------------------------------- */
+		.count {
+			font: 600 .7rem/1 var(--mono);
+			letter-spacing: .2em;
+			text-transform: uppercase;
+			color: var(--olive);
+			margin: 0 2px 12px
+		}
+
+		.count b {
+			color: var(--gold-soft)
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+			gap: 12px;
+		}
+
+		.clip {
+			position: relative;
+			text-align: left;
+			background: #000;
+			color: var(--ink);
+			border: 2.5px solid var(--olive);
+			border-radius: 0;
+			padding: 14px 15px 13px;
+			min-height: 66px;
+			cursor: pointer;
+			display: flex;
+			align-items: flex-start;
+			gap: .5em;
+			font-family: 'Big Shot', var(--mono);
+			font-weight: 400;
+			-webkit-user-select: none;
+			user-select: none;
+			transition: transform .07s, border-color .12s, background .12s, box-shadow .12s;
+		}
+
+		.clip .idx {
+			position: absolute;
+			top: 9px;
+			right: 10px;
+			font: 600 .58rem/1 var(--mono);
+			letter-spacing: .06em;
+			color: var(--olive);
+		}
+
+		.clip .star {
+			flex: none;
+			color: var(--olive);
+			font-size: 1.1rem;
+			line-height: 1.05;
+			transition: color .12s
+		}
+
+		.clip .lbl {
+			font-size: 1.02rem;
+			line-height: 1.12;
+			letter-spacing: .01em;
+			padding-right: 22px;
+			word-break: break-word;
+		}
+
+		.clip:hover {
+			border-color: var(--gold);
+			transform: translateY(-2px)
+		}
+
+		.clip:hover .star {
+			color: var(--gold)
+		}
+
+		.clip:hover .idx {
+			color: var(--gold-soft)
+		}
+
+		.clip:focus-visible {
+			outline: none;
+			border-color: var(--gold);
+			box-shadow: 0 0 0 2px rgba(254, 229, 2, .35)
+		}
+
+		.clip:focus-visible .star {
+			color: var(--gold)
+		}
+
+		.clip:active {
+			transform: translateY(1px)
+		}
+
+		.clip.playing {
+			border-color: var(--gold);
+			background: linear-gradient(180deg, rgba(111, 166, 38, .18), rgba(0, 0, 0, 0));
+			box-shadow: 0 0 18px rgba(111, 166, 38, .5), inset 0 0 0 1px rgba(254, 229, 2, .25);
+		}
+
+		.clip.playing .star {
+			color: var(--gold)
+		}
+
+		.clip.playing .idx {
+			color: var(--gold)
+		}
+
+		.empty {
+			grid-column: 1/-1;
+			text-align: center;
+			color: var(--olive);
+			border: 2.5px dashed var(--olive);
+			padding: 34px 16px;
+			font: 400 1rem/1.4 'Big Shot', var(--mono);
+		}
+
+		.empty[hidden] {
+			display: none
+		}
+
+		/* ---------- FOOTER ----------------------------------------- */
+		footer {
+			margin-top: 34px;
+			border-top: 3px solid var(--olive);
+			padding-top: 16px;
+			color: var(--olive);
+			font-size: .72rem;
+			line-height: 1.7;
+			letter-spacing: .03em;
+		}
+
+		footer b {
+			color: var(--leaf)
+		}
+
+		footer kbd {
+			font-family: var(--mono);
+			color: var(--gold-soft);
+			border: 1px solid var(--olive);
+			border-bottom-width: 2px;
+			border-radius: 3px;
+			padding: 1px 5px;
+			font-size: .68rem;
+		}
+
+		/* ---------- ENTRANCE --------------------------------------- */
+		@keyframes rise {
+			from {
+				opacity: 0;
+				transform: translateY(12px)
+			}
+
+			to {
+				opacity: 1;
+				transform: none
+			}
+		}
+
+		.hero,
+		.rule,
+		.stage,
+		.controls,
+		.count,
+		.grid {
+			animation: rise .5s both
+		}
+
+		.rule {
+			animation-delay: .05s
+		}
+
+		.stage {
+			animation-delay: .1s
+		}
+
+		.controls {
+			animation-delay: .16s
+		}
+
+		.count {
+			animation-delay: .2s
+		}
+
+		.grid {
+			animation-delay: .24s
+		}
+
+		/* ---------- RESPONSIVE ------------------------------------- */
+		@media (max-width:560px) {
+			.grid {
+				grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+				gap: 10px
+			}
+
+			.clip {
+				min-height: 60px;
+				padding: 12px 12px 11px
+			}
+
+			.clip .lbl {
+				font-size: .92rem
+			}
+
+			.controls {
+				flex-direction: column
+			}
+
+			.btn--random {
+				justify-content: center
+			}
+		}
+
+		/* ---------- REDUCED MOTION --------------------------------- */
+		@media (prefers-reduced-motion:reduce) {
+
+			*,
+			*::before,
+			*::after {
+				animation: none !important;
+				transition: none !important
+			}
+
+			.caret {
+				opacity: 1
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="wrap">
+
+		<header class="hero">
+			<img class="hero__sprite" src="img/flowery_overworld.gif" alt="Pixel sprite of Flowery, the blond, green-suited Deltarune character." width="44" height="122">
+			<div class="hero__txt">
+				<p class="hero__kicker">Deltarune Chapter 5</p>
+				<h1>FLOWERY<span class="two">SOUNDBOARD</span></h1>
+				<p class="hero__sub"></p>
+			</div>
+		</header>
+
+		<div class="rule" aria-hidden="true"></div>
+
+		<!-- THE SIGNATURE: a live Deltarune dialogue box -->
+		<section class="stage" id="stage" aria-label="Now playing">
+			<div class="stage__portrait">
+				<img src="img/flowery_face_battlemenu.png" alt="" width="44" height="122" aria-hidden="true">
+			</div>
+			<div class="stage__body">
+				<p class="stage__name">Flowery</p>
+				<p class="stage__line" id="line" aria-live="polite"><span class="star">*</span><span id="lineText"></span><span class="caret" aria-hidden="true"></span></p>
+				<button class="stage__stop" id="stopBtn" type="button">Stop</button>
+			</div>
+		</section>
+
+		<div class="controls">
+			<span class="search">
+				<input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="search 75 lines..." aria-label="Search voice lines">
+			</span>
+			<button class="btn btn--random" id="randomBtn" type="button">
+				RANDOM <small>try my flavor!</small>
+			</button>
+		</div>
+
+		<p class="count" id="count"></p>
+		<main class="grid" id="grid" aria-label="Flowery voice clips"></main>
+
+		<footer>
+			<div><kbd>/</kbd> search &nbsp; <kbd>&uarr;&darr;&larr;&rarr;</kbd> move &nbsp; <kbd>Enter</kbd> play &nbsp; <kbd>Esc</kbd> stop</div>
+			<div style="margin-top:6px">Voice clips &amp; sprite belong to Toby Fox / <b>DELTARUNE</b>.</div>
+		</footer>
+
+	</div>
+
+	<script>
+		(function() {
+			"use strict";
+
+			/* Order preserved exactly as specified. [label, filename] */
+			var CLIPS = [
+				["Glue!", "snd_flowery_voiceclip_glue.wav"],
+				["That's Great!", "snd_flowery_voiceclip_thatsgreat.wav"],
+				["My human.", "snd_flowery_voiceclip_my_human.wav"],
+				["Sustingus!", "snd_flowery_voiceclip_stingus.wav"],
+				["Your dad's my best friend.", "snd_flowery_voiceclip_yourdadsmybestfriend.wav"],
+				["I'm only trying to help you.", "snd_flowery_voiceclip_im_only_trying_to_help_you.wav"],
+				["Go home!", "snd_flowery_voiceclip_go_home.wav"],
+				["Prism Blow!", "snd_flowery_voiceclip_prism_blow.wav"],
+				["Say that again.", "snd_flowery_voiceclip_say_that_again.wav"],
+				["Mini Peppers.", "snd_flowery_voiceclip_minipeppers.wav"],
+				["Sorry about that, little guy.", "snd_flowery_voiceclip_sorryaboutthatlittleguy.wav"],
+				["Try my flavor!", "snd_flowery_voiceclip_try_my_flavor.wav"],
+				["Grown like a turnip.", "snd_flowery_voiceclip_grown_like_a_turnip.wav"],
+				["Mostlys!", "snd_flowery_voiceclip_mostlys.wav"],
+				["I'm falling!", "snd_flowery_voiceclip_im_falling.wav"],
+				["It's me!", "snd_flowery_voiceclip_itsme.wav"],
+				["Get a chance!", "snd_flowery_voiceclip_get_a_chance_1.wav"],
+				["OMEGA FLOWERY!", "snd_flowery_voiceclip_omega_flowery.wav"],
+				["What a predictable creature.", "snd_flowery_voiceclip_what_a_predictable_creature.wav"],
+				["They're eating my flesh!", "snd_flowery_voiceclip_theyre_eating_my_flesh.wav"],
+				["This guy's your best friend.", "snd_flowery_voiceclip_thisguysyourbestfriend.wav"],
+				["Give to you!", "snd_flowery_voiceclip_give_to_you.wav"],
+				["LEND ME YOUR POWER!", "snd_flowery_voiceclip_lend_me_your_power.wav"],
+				["Leaf it to me!", "snd_flowery_voiceclip_leaf_it_to_me.wav"],
+				["Flower's blooms in your heart.", "snd_flowery_voiceclip_flowers_blooms_in_your_heart.wav"],
+				["Great style!", "snd_flowery_voiceclip_great_style.wav"],
+				["Hey boys!", "snd_flowery_voiceclip_hey_boys.wav"],
+				["Here I come, San Francis--!", "snd_flowery_voiceclip_hereicomesanfrandisc.wav"],
+				["Wow!", "snd_flowery_voiceclip_wow.wav"],
+				["Yes!", "snd_flowery_voiceclip_yes.wav"],
+				["Sorry to keep a lady in waiting!", "snd_flowery_voiceclip_sorrytokeepaladyinwaiting.wav"],
+				["Calling for help!", "snd_flowery_voiceclip_calling_for_help.wav"],
+				["Kris.", "snd_flowery_voiceclip_kris.wav"],
+				["Susie.", "snd_flowery_voiceclip_susie.wav"],
+				["Hey guys! I think I found a glue!", "snd_flowery_voiceclip_heyguysithinkifoundaglue.wav"],
+				["Hey there, little guy!", "snd_flowery_voiceclip_heytherelittleguy.wav"],
+				["The boys!", "snd_flowery_voiceclip_the_boys.wav"],
+				["My king!", "snd_flowery_voiceclip_my_king.wav"],
+				["A blingo blizzard!", "snd_flowery_voiceclip_blingo_blizzard.wav"],
+				["No, no, no!", "snd_flowery_voiceclip_nonono.wav"],
+				["Heh, It's so human!", "snd_flowery_voiceclip_its_so_human.wav"],
+				["No way, it's your children.", "snd_flowery_voiceclip_no_way_its_your_children.wav"],
+				["WITH YOUR POWERS COMBINED!", "snd_flowery_voiceclip_with_your_powers_combined.wav"],
+				["Heh, it's my jarona!", "snd_flowery_voiceclip_heh_it_s_my_jarona.wav"],
+				["It's all in a name!", "snd_flowery_voiceclip_its_all_in_a_name.wav"],
+				["Sorry to keep you, ladies!", "snd_flowery_voiceclip_sorrytokeepyouladies.wav"],
+				["Smile again!", "snd_flowery_voiceclip_smile_again.wav"],
+				["Mysterious wind.", "snd_flowery_voiceclip_mysterious_wind.wav"],
+				["That's my dreams.", "snd_flowery_voiceclip_thats_my_dreams.wav"],
+				["You're a hero?", "snd_flowery_voiceclip_youre_a_hero.wav"],
+				["Flowery!", "snd_flowery_voiceclip_flowery.wav"],
+				["TAKE THAT!", "snd_flowery_voiceclip_take_that.wav"],
+				["Hey!", "snd_flowery_voiceclip_hey.wav"],
+				["Sorry to keep you waiting!", "snd_flowery_voiceclip_sorrytokeepyouwaiting1.wav"],
+				["Hey guys!", "snd_flowery_voiceclip_heyguys.wav"],
+				["It's all yours!", "snd_flowery_voiceclip_its_all_yours.wav"],
+				["The diner!", "snd_flowery_voiceclip_the_diner.wav"],
+				["Don't you like serving humans?", "snd_flowery_voiceclip_dont_you_like_serving_humans.wav"],
+				["Spiral DANCE!", "snd_flowery_voiceclip_spiral_dance.wav"],
+				["Hey Raly!", "snd_flowery_voiceclip_hey_raly.wav"],
+				["My favorite two!", "snd_flowery_voiceclip_my_favorite_two.wav"],
+				["It's me, Flowery!", "snd_flowery_voiceclip_itsmeflowery.wav"],
+				["I'm sorry once again, I kept a lady in waiting!", "snd_flowery_voiceclip_imsorryonceagainikeptaladyinwaiting.wav"],
+				["Your dad.", "snd_flowery_voiceclip_your_dad.wav"],
+				["Sorry about the guy!", "snd_flowery_voiceclip_sorryabouttheguy.wav"],
+				["Sorry about that, guys!", "snd_flowery_voiceclip_sorryaboutthatguys.wav"],
+				["Huh! I'll show you!", "snd_flowery_voiceclip_huhillshowyou.wav"],
+				["Suckle it up!", "snd_flowery_voiceclip_suckle_it_up.wav"],
+				["All according to plant!", "snd_flowery_voiceclip_all_according_to_all_according_to_plant.wav"],
+				["Jarona!", "snd_flowery_voiceclip_jarona1.wav"],
+				["Ja... Orange!", "snd_jarona_orange1.wav"],
+				["Just... kidding!", "snd_ja_kidding.wav"],
+				["And one more for the fans!", "snd_forthefans.wav"],
+				["Last Jarona!", "snd_flowery_voiceclip_last_jarona.wav"],
+				["Goodbye!", "snd_flowery_voiceclip_goodbye.wav"]
+			];
+
+
+			var SND_DIR = "snd/";
+			var TYPE_MS = 26; // typewriter speed per character
+
+			var grid = document.getElementById("grid");
+			var stage = document.getElementById("stage");
+			var lineText = document.getElementById("lineText");
+			var stopBtn = document.getElementById("stopBtn");
+			var search = document.getElementById("search");
+			var randomBtn = document.getElementById("randomBtn");
+			var countEl = document.getElementById("count");
+
+			var reduceMotion = window.matchMedia &&
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+			var buttons = []; // DOM buttons, index-aligned with CLIPS
+			var current = -1; // index of the playing clip, or -1
+			var typeTimer = null;
+
+			/* ---------- preload all audio ----------------------------- */
+			var audios = CLIPS.map(function(clip) {
+				var a = new Audio();
+				a.preload = "auto";
+				a.src = SND_DIR + encodeURIComponent(clip[1]);
+				a.load();
+				a.volume = 1;
+				return a;
+			});
+
+			/* ---------- build the grid -------------------------------- */
+			CLIPS.forEach(function(clip, i) {
+				var label = clip[0];
+				var btn = document.createElement("button");
+				btn.type = "button";
+				btn.className = "clip";
+				btn.dataset.i = i;
+				btn.dataset.q = label.toLowerCase();
+				btn.setAttribute("aria-label", "Play clip " + (i + 1) + ": " + label);
+
+				var idx = document.createElement("span");
+				idx.className = "idx";
+				idx.textContent = "#" + String(i + 1).padStart(2, "0");
+
+				var star = document.createElement("span");
+				star.className = "star";
+				star.textContent = "*";
+				star.setAttribute("aria-hidden", "true");
+
+				var lbl = document.createElement("span");
+				lbl.className = "lbl";
+				lbl.textContent = label;
+
+				btn.appendChild(idx);
+				btn.appendChild(star);
+				btn.appendChild(lbl);
+				grid.appendChild(btn);
+				buttons.push(btn);
+
+				audios[i].addEventListener("ended", function() {
+					if (current === i) setPlaying(-1);
+				});
+				audios[i].addEventListener("error", function() {
+					if (current === i) {
+						lineText.textContent = "...couldn't dig that one up.";
+						setPlaying(-1);
+					}
+				});
+			});
+
+			var empty = document.createElement("p");
+			empty.className = "empty";
+			empty.hidden = true;
+			empty.textContent = "* No lines like that. Try again, little guy.";
+			grid.appendChild(empty);
+
+			/* ---------- typewriter ------------------------------------ */
+			function typeLine(text) {
+				if (typeTimer) {
+					clearInterval(typeTimer);
+					typeTimer = null;
+				}
+				if (reduceMotion) {
+					lineText.textContent = text;
+					return;
+				}
+				lineText.textContent = "";
+				var n = 0;
+				typeTimer = setInterval(function() {
+					n++;
+					lineText.textContent = text.slice(0, n);
+					if (n >= text.length) {
+						clearInterval(typeTimer);
+						typeTimer = null;
+					}
+				}, TYPE_MS);
+			}
+
+			/* ---------- playback -------------------------------------- */
+			function setPlaying(i) {
+				if (current > -1 && buttons[current]) buttons[current].classList.remove("playing");
+				current = i;
+				if (i > -1 && buttons[i]) buttons[i].classList.add("playing");
+				stage.classList.toggle("talking", i > -1);
+			}
+
+			function stop() {
+				if (current > -1 && audios[current]) {
+					var a = audios[current];
+					a.pause();
+					try {
+						a.currentTime = 0;
+					} catch (e) {}
+				}
+				setPlaying(-1);
+			}
+
+			function play(i) {
+				var clip = CLIPS[i];
+				var audio = audios[i];
+				if (!clip || !audio) return;
+
+				// clicking the line that's already playing stops it
+				if (i === current && !audio.paused) {
+					stop();
+					return;
+				}
+
+				// stop any other clip that's currently playing
+				if (current > -1 && current !== i && audios[current]) {
+					audios[current].pause();
+					try {
+						audios[current].currentTime = 0;
+					} catch (e) {}
+				}
+
+				// always start from the very beginning so no audio is clipped
+				try {
+					audio.currentTime = 0;
+				} catch (e) {}
+
+				setPlaying(i);
+				typeLine(clip[0]);
+
+				var p = audio.play();
+				if (p && typeof p.catch === "function") {
+					p.catch(function() {
+						/* autoplay/load rejection — state already shown */
+					});
+				}
+			}
+
+			grid.addEventListener("click", function(e) {
+				var btn = e.target.closest(".clip");
+				if (!btn) return;
+				play(parseInt(btn.dataset.i, 10));
+			});
+
+			stopBtn.addEventListener("click", stop);
+
+			/* ---------- random ---------------------------------------- */
+			function visibleButtons() {
+				return buttons.filter(function(b) {
+					return b.style.display !== "none";
+				});
+			}
+			randomBtn.addEventListener("click", function() {
+				var vis = visibleButtons();
+				if (!vis.length) return;
+				var pick = vis[Math.floor(Math.random() * vis.length)];
+				play(parseInt(pick.dataset.i, 10));
+				pick.focus();
+			});
+
+			/* ---------- search ---------------------------------------- */
+			function applyFilter() {
+				var q = search.value.trim().toLowerCase();
+				var shown = 0;
+				buttons.forEach(function(b) {
+					var match = !q || b.dataset.q.indexOf(q) > -1;
+					b.style.display = match ? "" : "none";
+					if (match) shown++;
+				});
+				empty.hidden = shown > 0;
+				countEl.innerHTML = q ?
+					"<b>" + shown + "</b> / 75 lines" :
+					"<b>75</b> lines";
+			}
+			search.addEventListener("input", applyFilter);
+
+			/* ---------- keyboard -------------------------------------- */
+			function isTyping(el) {
+				return el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+			}
+
+			document.addEventListener("keydown", function(e) {
+				// "/" focuses search from anywhere
+				if (e.key === "/" && !isTyping(document.activeElement)) {
+					e.preventDefault();
+					search.focus();
+					search.select();
+					return;
+				}
+				if (e.key === "Escape") {
+					if (isTyping(document.activeElement)) {
+						search.value = "";
+						applyFilter();
+						search.blur();
+					}
+					stop();
+					return;
+				}
+
+				// arrow navigation across the grid
+				var active = document.activeElement;
+				if (active && active.classList && active.classList.contains("clip")) {
+					var dir = {
+						ArrowRight: "R",
+						ArrowLeft: "L",
+						ArrowDown: "D",
+						ArrowUp: "U"
+					} [e.key];
+					if (!dir) return;
+					e.preventDefault();
+					var list = visibleButtons();
+					var idx = list.indexOf(active);
+					if (idx < 0) return;
+					var next = null;
+
+					if (dir === "R") next = list[idx + 1];
+					else if (dir === "L") next = list[idx - 1];
+					else {
+						var cur = active.getBoundingClientRect();
+						var down = dir === "D";
+						var best = Infinity;
+						list.forEach(function(b) {
+							var r = b.getBoundingClientRect();
+							var dy = r.top - cur.top;
+							if (down && dy <= 2) return;
+							if (!down && dy >= -2) return;
+							var score = Math.abs(dy) * 2 + Math.abs(r.left - cur.left);
+							if (score < best) {
+								best = score;
+								next = b;
+							}
+						});
+					}
+					if (next) next.focus();
+				}
+			});
+
+			/* ---------- boot ------------------------------------------ */
+			applyFilter();
+			lineText.textContent = "Hey there, little guy!";
+		})();
+	</script>
+</body>
+
+</html>
